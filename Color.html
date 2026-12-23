@@ -55,6 +55,52 @@ for(const [name,color] of Object.entries(palette)){
 }
 $('colors').firstChild.click();$('undo').onclick=()=>{forward.push(values);values=back.pop();render()};$('redo').onclick=()=>{back.push(values);values=forward.pop();render()};$('clear').onclick=()=>update(values.map(()=>'#fff'));render();
 $('save').onclick=()=>{let copy=art.cloneNode(true);copy.setAttribute('width',1600);copy.setAttribute('height',1000);let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=1600;c.height=1000;c.getContext('2d').drawImage(im,0,0);let a=document.createElement('a');a.href=c.toDataURL();a.download='My-Kite-Crew.png';a.click()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy))}
-</script></html>
+</script><!--catalog-start--><script type="application/json" id="studio-record">{"slug": "mix-it-up", "title": "Mix It Up!", "topic": "Colors", "category": "Colors", "summary": "Guess what two colors make, then decorate a kite with the fruit friends.", "song": "https://youtu.be/EVfk9sM2kiw", "assets": "mix-it-up/", "pdf": ["Mix-It-Up-Letter.pdf", "Mix-It-Up-A4.pdf"], "cast": ["Bella", "Stella", "Lulu"], "lesson": {"ages": [4, 6], "level": "Practice", "seasons": ["Spring"], "skill": "Prediction", "goal": ["Predict which color two paints will make.", "Predecir qué color se forma al mezclar dos pinturas."], "es": "Mezcla rojo y azul y colorea la cometa con tus amigos.", "hands": ["Offer red and blue paint on a tray. Let your child mix a little of each and compare the result with the purple bow.", "Prepara una bandeja con pintura roja y azul. Deja que tu peque mezcle un poco de cada una y compare el resultado con el lazo morado."]}, "tags": ["red", "blue", "purple", "kite", "paint"], "order": 1}</script><div id="also-try" aria-label="Related activities" role="region" style="max-width:900px;margin:24px auto;padding:16px;background:#edf6ff;color:#172957;border-radius:20px;font:700 18px system-ui;text-align:left">
+You might also like
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"></div></div>
+<style>@media print{#also-try{display:none}}</style>
+<script>
+(async()=>{
+ const slug="mix-it-up"
+ const hash=location.hash.startsWith('#from=')?location.hash:''
+ if(hash){
+  const back=new URLSearchParams(hash.slice(1)).get('from')||''
+  for(const a of document.links){
+   const path=a.getAttribute('href')
+   if(path==='https://skyetoonsstudio.github.io/'){a.hash=back;a.textContent='← Back to results'}
+   if(['index.html','Color.html'].includes(path))a.hash=hash
+  }
+ }
+ let data
+ if(location.protocol!=='file:')try{
+  const r=await fetch('../catalog.json',{cache:'no-cache'})
+  if(r.ok){const d=await r.json();if(d.version===1&&Array.isArray(d.activities))data=d}
+ }catch{}
+ if(!data){
+  const file=document.createElement('script')
+  data=await new Promise(resolve=>{
+   file.onload=()=>resolve(window.offlineLibrary)
+   file.onerror=()=>resolve(null)
+   file.src='../offline.js'
+   document.head.append(file)
+  })
+ }
+ if(!data){document.getElementById('also-try').hidden=true;return}
+ const list=data.activities,here=list.find(x=>x.slug===slug)
+ const score=x=>4*(x.category===here.category)+2*x.cast.filter(n=>here.cast.includes(n)).length+x.tags.filter(n=>here.tags.includes(n)).length
+ const box=document.querySelector('#also-try div')
+ if(!here||list.length<2){box.parentElement.hidden=true;return}
+ for(const x of list.filter(x=>x.slug!==slug&&/^[a-z0-9-]+$/.test(x.slug)).sort((a,b)=>score(b)-score(a)||b.order-a.order).slice(0,3)){
+  const a=document.createElement('a')
+  a.href='../'+x.slug+'/index.html'+hash
+  a.style='display:flex;flex:1 1 210px;align-items:center;gap:10px;background:white;border-radius:14px;padding:10px;color:#172957;font:700 16px system-ui;text-decoration:none'
+  const pic=document.createElement('span')
+  pic.style='display:block;flex:none;width:76px;height:44px;overflow:hidden;border-radius:8px'
+  const img=new Image();img.loading='lazy';img.alt='';img.src='../'+x.assets+'Pin.png';img.style='display:block;width:100%;height:auto;margin:0;transform:translateY('+(x.slug==='mix-it-up'?-13.5:-10.55)+'%)'
+  pic.append(img);a.append(pic,x.title);box.append(a)
+ }
+})()
+</script>
+<!--catalog-end--></html>
 
 
